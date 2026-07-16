@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>EternaPiel - Listado de ventas</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+    <h1>Listado de ventas - EternaPiel</h1>
+    <p><a th:href="@{/ventas/nuevo}">+ Registrar nueva venta</a></p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Fecha</th>
+                <th>Cliente</th>
+                <th>Producto</th>
+                <th>Categoria</th>
+                <th>Talla</th>
+                <th>Color</th>
+                <th>Cantidad</th>
+                <th>Precio unit.</th>
+                <th>Total</th>
+                <th>Metodo pago</th>
+                <th>Vendedor</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="venta : ${ventas}">
+                <td th:text="${venta.idVenta}"></td>
+                <td th:text="${venta.fechaVenta}"></td>
+                <td th:text="${venta.cliente}"></td>
+                <td th:text="${venta.producto}"></td>
+                <td th:text="${venta.categoria}"></td>
+                <td th:text="${venta.talla}"></td>
+                <td th:text="${venta.color}"></td>
+                <td th:text="${venta.cantidad}"></td>
+                <td th:text="${venta.precioUnitario}"></td>
+                <td th:text="${venta.total}"></td>
+                <td th:text="${venta.metodoPago}"></td>
+                <td th:text="${venta.vendedor}"></td>
+                <td>
+                    <a th:href="@{/ventas/editar/{id}(id=${venta.idVenta})}">Editar</a>
+                    |
+                    <a th:href="@{/ventas/eliminar/{id}(id=${venta.idVenta})}"
+                       onclick="return confirm('¿Eliminar esta venta?');">Eliminar</a>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(ventas)}">
+                <td colspan="13">No hay ventas registradas todavia.</td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

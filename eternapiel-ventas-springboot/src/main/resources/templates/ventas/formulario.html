@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>EternaPiel - Formulario de venta</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+    <h1 th:text="${venta.idVenta} != null ? 'Editar venta' : 'Registrar nueva venta'"></h1>
+
+    <form th:action="@{/ventas/guardar}" th:object="${venta}" method="post">
+
+        <!-- Campo oculto: si trae id, el guardado actualiza; si no, inserta. -->
+        <input type="hidden" th:field="*{idVenta}">
+
+        <p>
+            <label for="cliente">Cliente:</label><br>
+            <input type="text" id="cliente" th:field="*{cliente}">
+            <span th:if="${#fields.hasErrors('cliente')}" th:errors="*{cliente}" class="error"></span>
+        </p>
+
+        <p>
+            <label for="producto">Producto:</label><br>
+            <input type="text" id="producto" th:field="*{producto}">
+            <span th:if="${#fields.hasErrors('producto')}" th:errors="*{producto}" class="error"></span>
+        </p>
+
+        <p>
+            <label for="categoria">Categoria:</label><br>
+            <select id="categoria" th:field="*{categoria}">
+                <option value="Brasier">Brasier</option>
+                <option value="Panty">Panty</option>
+                <option value="Conjunto">Conjunto</option>
+                <option value="Baby Doll">Baby Doll</option>
+                <option value="Pijama">Pijama</option>
+                <option value="Otro">Otro</option>
+            </select>
+        </p>
+
+        <p>
+            <label for="talla">Talla:</label><br>
+            <input type="text" id="talla" th:field="*{talla}">
+            <span th:if="${#fields.hasErrors('talla')}" th:errors="*{talla}" class="error"></span>
+        </p>
+
+        <p>
+            <label for="color">Color:</label><br>
+            <input type="text" id="color" th:field="*{color}">
+        </p>
+
+        <p>
+            <label for="cantidad">Cantidad:</label><br>
+            <input type="number" id="cantidad" min="1" th:field="*{cantidad}">
+            <span th:if="${#fields.hasErrors('cantidad')}" th:errors="*{cantidad}" class="error"></span>
+        </p>
+
+        <p>
+            <label for="precioUnitario">Precio unitario:</label><br>
+            <input type="number" id="precioUnitario" step="0.01" min="0" th:field="*{precioUnitario}">
+            <span th:if="${#fields.hasErrors('precioUnitario')}" th:errors="*{precioUnitario}" class="error"></span>
+        </p>
+
+        <p>
+            <label for="metodoPago">Metodo de pago:</label><br>
+            <select id="metodoPago" th:field="*{metodoPago}">
+                <option value="Efectivo">Efectivo</option>
+                <option value="Tarjeta">Tarjeta</option>
+                <option value="Transferencia">Transferencia</option>
+                <option value="Nequi">Nequi</option>
+                <option value="Daviplata">Daviplata</option>
+            </select>
+        </p>
+
+        <p>
+            <label for="vendedor">Vendedor:</label><br>
+            <input type="text" id="vendedor" th:field="*{vendedor}">
+        </p>
+
+        <p>
+            <button type="submit">Guardar</button>
+            <a th:href="@{/ventas}">Cancelar</a>
+        </p>
+    </form>
+</body>
+</html>
